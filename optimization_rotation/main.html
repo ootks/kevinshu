@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+  <title>Presentation Title</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/6.0.1/reveal.min.css">
+
+  <link rel="stylesheet" href="styles/solarized.css" id="theme">
+  <link rel="stylesheet" href="styles/style.css">
+  <link rel="stylesheet" href="styles/demos.css">
+</head>
+
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- Title slide -->
+      <section>
+          <h2>Optimization over Rotations</h2>
+          <br>
+          <h4>Complexity, Convexity, Continuity</h4>
+          <br>
+          <p class=centered>Tutte Colloquium - Dec 4</p>
+          <p class=centered>Kevin Shu</p>
+      </section>
+      <section>
+          <h2>Collaborators</h2>
+          <div class="collab">
+              <p><b>Akshay Ramachandran</b> and <b>Alex L. Wang</b><br>
+              <span class=fs-22>Hidden convexity, optimization, and algorithms on rotation matrices (2025)</span></p>
+              <p><b>Venkat Chandrasekaran</b>, <b>Timothy Duff</b>, and <b>Jose Israel Rodriguez</b><br>
+              <span class=fs-22>Lagrangian dual sections: a topological perspective on hidden convexity (2025)</span></p>
+              <p><span class=fs-22>Also: Shu, The unbalanced Procrustes problem is NP-hard (2026)</span></p>
+          </div>
+      </section>
+
+
+      <section>
+          <section>
+              <h3>The Orthogonal Group</h3>
+              <div class=flexbox> 
+                  <div style="margin-right:150px;">
+                  <p>
+                  Our main character:
+                  \[
+                  O(n) = \{X \in \R^{n\times n} : X^{\intercal}X = I\}
+                  \]
+                  </p>
+                  <p class=fragment>
+                  Some cousins:
+                  \[
+                  \SO(n) = \left\{X \in \R^{n\times n} : \substack{X^{\intercal}X = I\\ \det(X) = 1}\right\}.
+                  \]
+                  </p>
+                  <p class=fragment>
+                  \[
+                      \Gr^{n,m} = \left\{Z \in \R^{n \times n}_{sym} : \substack{Z^2 = Z\\ \tr(Z) = m}\right\}
+                  \]
+                  \[
+                      \St^{n,m} = \{X \in \R^{n \times m} : X^{\intercal}X = I\}.
+                  \]
+
+                  </p>
+                  </div>
+                  <div>
+                      <canvas id="demo-cube-rotate" class="demo" width="200" height="200" style="margin-top:100px;"></canvas>
+                  </div>
+              </div>
+          </section>
+          <section>
+              <h3>Optimization over the Orthogonal Group</h3>
+              <div class="app-grid">
+                  <figure><img src="slam_ex.png" height=200><figcaption>Robotics (Rosen et al. 2015)</figcaption></figure>
+                  <figure><img src="cryo_em.png" height=200><figcaption>Chemistry (Singer 2018)</figcaption></figure>
+                  <figure><img src="quadratic_assignment.png" height=200><figcaption>Quadratic Assignment Problems</figcaption></figure>
+              </div>
+          </section>
+          <section>
+              <h2>Orthogonal Procrustes</h2>
+          </section>
+          <section>
+              <h3>Orthogonal Procrustes</h3>
+              <p> Consider the problem of minimizing 
+              \[
+              \min_{X \in O(n)} \sum_{i=1}^d \|X^{\intercal}a_i - b_i\|^2,
+              \]
+              where $a_i \in \R^n$ and $b_i \in \R^n$ are corresponding points.
+              </p>
+              <p class=citation>Green 1952; Sch&ouml;nemann 1966.</p>
+              <canvas id="demo-procrustes" class="demo" width="560" height="200"></canvas>
+              <div class="demo-controls"><button id="demo-procrustes-new">New points</button><button id="demo-procrustes-force" aria-pressed="false">Turn force on</button></div>
+          </section>
+          <section>
+              <h3>Orthogonal Procrustes</h3>
+              <p class=fs-26> The orthogonal procrustes problem is equivalent to the following: 
+                \[
+                \begin{aligned}
+                    \max_{X \in O(n)} \tr(B^{\intercal}AX),
+                \end{aligned}
+                \]
+                where $A$ is a matrix whose rows are the $a_i$ and $B$ is a matrix whose rows are the $b_i$.
+              </p>
+              <p class="fragment fs-26">
+              We can solve this in closed form! Changing to SVD basis for $B^{\intercal}A$ gives
+                \[
+                \max_{X \in O(n)} \tr\left(\begin{pmatrix} \sigma_1 &&& \\ &\sigma_2&& \\ &&\ddots& \\ &&&\sigma_n \end{pmatrix} X\right).
+                \]
+                This is maximized at identity matrix.
+              </p>
+              <div class="fragment">
+              <p class=fs-26> Wahba's problem is the same problem, but where $O(n)$ is replaced by $\SO(n)$, and has a similar solution.</p>
+              <p class=citation>Wahba 1965; Kabsch 1976; Markley 1988.</p>
+              </div>
+          </section>
+          <section>
+              <h2>Quadratic Assignment Problem</h2>
+          </section>
+          <section>
+              <h4> Linear Assignment Problem </h4>
+              <p>
+                  The linear assignment problem is minimizing
+                  \[
+                      \min_{X \in P_n}\tr(AX),
+                  \]
+                  where $P_n$ is the set of <b>permutation matrices</b>. This is essentially the bipartite perfect matching problem with costs.
+              </p>
+              <canvas id="demo-assignment" class="demo click" width="640" height="280"></canvas>
+              <div class="demo-controls"><button id="demo-assignment-best">Optimal matching</button><button id="demo-assignment-shuffle">New costs</button></div>
+          </section>
+          <section>
+              <h3>Quadratic Assignment Problem </h3>
+              <p>
+                  The <b>quadratic</b> assignment problem is minimizing
+                  \[
+                      \min_{X \in P_n}\tr(AX^{\intercal}BX).
+                  \]
+              </p>
+              <canvas id="demo-qap" class="demo" width="840" height="245"></canvas>
+              <div class="demo-controls"><button id="demo-qap-best">Optimal permutation</button><button id="demo-qap-shuffle">New instance</button></div>
+          </section>
+          <section>
+              <h3>Quadratic Assignment Problem </h3>
+              <p>
+                  The <b>quadratic</b> assignment problem is NP-hard: the TSP is a special case
+                  \[
+                  \min_{X \in P_n}\tr\left(
+                  \begin{pmatrix}
+                  c_{11} & c_{12} & c_{13} & c_{14} & c_{15} \\ 
+                  c_{21} & c_{22} & c_{23} & c_{24} & c_{25} \\ 
+                  c_{31} & c_{32} & c_{33} & c_{34} & c_{35} \\ 
+                  c_{41} & c_{42} & c_{43} & c_{44} & c_{45} \\ 
+                  c_{51} & c_{52} & c_{53} & c_{54} & c_{55} \\ 
+                  \end{pmatrix}
+                  X^{\intercal}
+                  \begin{pmatrix}
+                  0 & 1 & 0 & 0 & 1\\ 
+                  1 & 0 & 1 & 0 & 0\\ 
+                  0 & 1 & 0 & 1 & 0\\ 
+                  0 & 0 & 1 & 0 & 1\\ 
+                  1 & 0 & 0 & 1 & 0\\ 
+                  \end{pmatrix}
+                  X\right).
+                  \]
+              </p>
+              <canvas id="demo-tsp" class="demo static" width="380" height="250"></canvas>
+          </section>
+          <section>
+              <h3>Orthogonal Relaxation of the QAP</h3>
+              <p class=fs-26>
+                  The <b>orthogonal</b> relaxation for the QAP is defined as
+                  \[
+                      \min_{X \in O(n)}\tr(AX^{\intercal}BX).
+                  \]
+                  Every permutation matrix is orthogonal, so this is a genuine relaxation.
+              </p>
+              <p class="fragment fs-26">
+                  This problem has a closed form solution! We can again use symmetry to diagonalize the problem and get
+                  \[
+                  \min_{X \in O(n)}\tr\left(
+                    \begin{pmatrix} \sigma_1 &&& \\ &\sigma_2&& \\ &&\ddots& \\ &&&\sigma_n \end{pmatrix}
+                  X^{\intercal}
+                  \begin{pmatrix} \tau_n &&& \\ &\tau_{n-1}&& \\ &&\ddots& \\ &&&\tau_1 \end{pmatrix}
+                  X\right),
+                  \]
+                  and if $\sigma_1 \ge \dots \ge \sigma_n$ and $\tau_1 \ge \tau_2 \ge \dots \ge \tau_n$, then $X = I$ is a minimizer.
+              </p>
+              <div class=fragment>
+                  <p class=fs-26> This relaxation is easy enough to solve that is a common subroutine for solving these QAP type problems. <small> Koopmans and Beckmann 1957; Finke et al. 1987; Hadley et al. 1992.</small></p>
+              <p class=citation></p>
+              </div>
+          </section>
+          <section>
+              <h2>Unbalanced Procrustes</h2>
+          </section>
+          <section>
+              <h3>Unbalanced Procrustes</h3>
+              <p> Here is a seemingly small variation on the orthogonal Procrustes problem. Imagine a satellite that has a camera through which it can see the stars. To determine its heading, the satellite might try to match the picture it sees of the stars with a 3D model of the stars. </p>
+              <canvas id="demo-upp" class="demo" width="860" height="340"></canvas>
+              <div class="demo-captions"><span>a 2d picture of a 3d scene</span><span>what the satellite sees</span></div>
+              <div class="demo-controls"><button id="demo-upp-random">Random start</button><button id="demo-upp-descend">Gradient descent</button></div>
+          </section>
+          <section>
+              <h3>Unbalanced Procrustes</h3>
+              <p> In higher dimensions, let $P$ be the coordinate projection of $\R^n$ onto $\R^m$ for $m < n$, then the <b>unbalanced (orthogonal) Procrustes problem (UPP) </b> is 
+              \[
+                \min_{X \in O(n)} \|AXP - B\|^2 = 
+                \min_{X \in \St^{n,m}} \|AX - B\|^2,
+              \]
+              where $A \in \R^{d\times n}$, $B \in \R^{d\times m}$, and $\St^{n,m} = O(n)P$.
+              </p>
+              <p class=fragment> Seems pretty similar to the previously stated Procrustes problem! Just involving matrices of different sizes. It also has a long history.</p>
+              <p class=citation>Green and Gower 1979; ten Berge and Knol 1984; Eld&eacute;n and Park 1999; Chu and Trendafilov 2001; Zhang and Du 2006; Zhang et al. 2020.</p>
+          </section>
+          <section>
+              <h3>Unbalanced Procrustes</h3>
+              <p class=fs-26> We can rewrite the objective as follows:
+              \[
+                \|AXP - B\|^2 = 
+                \tr(A^{\intercal}AXPP^{\intercal}X^{\intercal}) - 2\tr(PB^{\intercal}AX) + \|B\|^2.
+              \]
+              The first term is the orthogonal QAP objective, and the second is the orthogonal Procrustes objective. 
+              </p>
+              <p class=citation>Related duality work: <a href="https://www.math.uwaterloo.ca/~hwolkowi/henry/reports/lackstrduality02.pdf">Wolkowicz 2002</a>.</p>
+              <canvas id="demo-upp-decomp" class="demo" width="600" height="200"></canvas>
+              <div class="demo-controls"><button id="demo-upp-decomp-random">Random start</button><button id="demo-upp-decomp-descend">Gradient descent</button></div>
+          </section>
+          <section>
+              <h2> Rotation Synchronization </h2>
+          </section>
+          <section>
+              <h3>Rotation Synchronization</h3>
+              <p class=fs-26> Let $G=([k],E)$ be a graph, with a matrix $A_i \in \R^{d \times n}$ of data at each vertex $i$. We think of each $A_i$ as being some rotation of a given object. The goal is to find $X_1,\ldots,X_k \in O(n)$ that match these different rotations:
+              \[
+                  \min_{X_i \in \SO(n)}\sum_{ij \in E} \|A_i X_i - A_j X_j\|_F^2.
+              \]
+              Each undirected edge is counted once; typically $n=3$. The objective is unchanged by a common rotation $X_i \mapsto X_i Q$.</p>
+              <p class=fragment> This formulation is meant to resemble the orthogonal Procrustes problem; there are many different formulations in the literature. </p>
+          </section>
+          <section>
+              <h3>Rotation Synchronization</h3>
+              <p class=fs-26> Imagine a robot (like a ROOMBA) that needs to make a map of a building. The robot traverses the building, and can only see its <b>relative rotations</b> at various locations on the map. </p>
+              <p class=fs-26> Imagine that there is some fixed reference orientation, and that between locations $i$ and $j$, the robot thinks that its orientation changed by $R_{ij} \in O(3)$. The problem becomes
+              \[
+                \min_{X_i\in\SO(3)}\sum_{ij\in E} w_{ij}\|X_j-X_i\widetilde R_{ij}\|_F^2.
+              \]</p>
+              <p> Real formulations also have a translation term, but that can be dealt with separately.
+              <p class=citation><a href="https://arxiv.org/abs/1612.07386">Rosen et al., SE-Sync, 2017</a>.</p>
+          </section>
+          <section>
+              <h3>Rotation Synchronization</h3>
+              <img src="slam_ex2.png" height=400px>
+              <p> From Rosen et al, 2017 </p>
+          </section>
+          <section>
+              <h3>Rotation Synchronization</h3>
+              <p class=fs-26> In single-particle cryo-electron microscopy, many noisy 2D images show copies of a molecule in unknown 3D orientations. Their orientations must be estimated before the images can be combined into a 3D reconstruction.</p>
+              <p class=fs-26> We can again try to get a coherent picture of the 3D structure with a rotation synchronization problem:
+              \[
+                  \min_{R_i \in \SO(3)}\sum_{ij\in E}\|X_i c_{ij}-X_j c_{ji}\|^2.
+              \]
+              There is some Fourier analysis that is needed to get to this formulation. </p>
+              <p class=citation><a href="https://arxiv.org/abs/1803.06714">Singer 2018</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3868463/">Shkolnisky and Singer 2012</a>.</p>
+          </section>
+          <section>
+              <h3>Rotation Synchronization</h3>
+              <img src="cryo_em.png">
+              <p> From Singer 2018</p>
+          </section>
+          <section>
+              <h3>Rotation Synchronization and Semidefinite Programming</h3>
+              <p> Rotation synchronization is a hard problem; when $n = 1$, this captures MAX-CUT as a special case. </p>
+              <p> Like MAX-CUT, there is a natural semidefinite programming relaxation for rotation synchronization. </p>
+          </section>
+          <section>
+              <h4>Rotation Synchronization and Semidefinite Programming</h4>
+              <p>
+              The basic idea is to let $Z_{ij} = X_iX_j^{\intercal}$ for each $ij \in E$; the rotation synchronization problem can then be formulated as 
+              \[
+              \begin{aligned}
+                  \min \qquad & \sum_{ij \in E} \tr(C_{ij} Z_{ij})\\
+                  \text{s.t.}\qquad &Z = \begin{pmatrix} Z_{11} & Z_{12} & \dots & Z_{1k} \\ \ddots&\ddots&\ddots&\ddots \\ Z_{k1} & Z_{k2} & \dots & Z_{kk}\end{pmatrix} = \begin{pmatrix} X_1 \\ \dots\\  X_k \end{pmatrix} \begin{pmatrix} X_1 \\ \dots\\  X_k \end{pmatrix}^{\intercal}\\
+                  & Z_{ii} = I\text{ for each }i \in [k].
+                  \end{aligned}
+              \]
+              </p>
+          </section>
+          <section>
+              <h4>Rotation Synchronization and Semidefinite Programming</h4>
+              <p> Relaxing the factorization constraint to a PSD constraint yields the SDP 
+              \[
+              \begin{aligned}
+                  \min \qquad & \sum_{ij \in E} \tr(C_{ij} Z_{ij})\\
+                  \text{s.t.}\qquad & Z_{ii} = I\text{ for each }i \in [k]\\
+                  & Z = \begin{pmatrix} Z_{11} & Z_{12} & \dots & Z_{1k} \\ \ddots&\ddots&\ddots&\ddots \\ Z_{k1} & Z_{k2} & \dots & Z_{kk}\end{pmatrix} \succeq 0.
+                  \end{aligned}
+              \]
+          </section>
+          <section>
+              <h4>Rotation Synchronization and Semidefinite Programming</h4>
+                  <p> Much like MAX-CUT, SDP rounding gives a constant-factor approximation for certain instances of this problem.</p>
+                  <div class="theorem-box fs-26">
+                      <p class=fs-26><b>Rounding</b> (Bandeira&ndash;Kennedy&ndash;Singer). Let
+                      \[\mathrm{OPT} = \max_{X_1, \dots, X_k \in \SO(n)} \sum_{ij} \sum_{i,j}\tr(C_{ij}^{\intercal}X_iX_j^{\intercal}) \qquad C = \begin{pmatrix}C_{11}& \dots &C_{1k}\\\ddots & \ddots & \ddots \\ C_{k1} & \dots & C_{kk} \end{pmatrix},\] and $\mathrm{SDP}$ be the value of the SDP relaxation. If $C \succeq 0$, then
+                  \[
+                      \mathrm{OPT} \ge \alpha(n)^2 \cdot \mathrm{SDP} \ge \alpha(n)^2 \cdot \mathrm{OPT},
+                  \]
+                  where $\alpha(1)^2 = 2/\pi$ (Nesterov's bound) and $\alpha(n)^2 \to (8/3\pi)^2 \approx 0.72$.</p>
+                  </div>
+          </section>
+          <section>
+              <h4>Rotation Synchronization and Semidefinite Programming</h4>
+              <p>
+                  Note though that the rotation synchronization problem is a <b>minimization problem </b> for a positive semidefinite $C$, so this theorem actually doesn't guarantee any approximation ratio for it. Depending on the formulation, it may in fact be hard to find a constant factor approximation.
+              </p>
+              <p>
+                In practice, the SDP relaxation is still pretty good, and it is known in randomized models that if the noise level is low enough, then the SDP actually finds the exact solution with high probability.
+              </p>
+          </section>
+
+      </section>
+      <section>
+          <section>
+              <h2> Returning to the UPP </h2>
+          </section>
+          <section>
+              <h3>The UPP's SDP Relaxation</h3>
+              <p> Let's return to the UPP:
+              \[
+                \min_{X \in \St^{n,m}} \|AX - B\|^2
+              \]
+              <p class=fragment> The UPP also has an SDP relaxation:
+              \[
+               \begin{aligned}
+              \min \qquad & \tr\left(\begin{pmatrix} B^{\intercal}B & -B^{\intercal}A \\ -A^{\intercal}B & A^{\intercal}A \end{pmatrix} \begin{pmatrix} I & X^{\intercal} \\ X & Z \end{pmatrix} \right)\\
+              \text{s.t.} \qquad & \tr(Z) = m\\
+               & Z \preceq I\\
+               & \begin{pmatrix} I & X^{\intercal} \\ X & Z \end{pmatrix} \succeq 0.
+               \end{aligned}
+              \]
+              </p>
+          </section>
+          <section>
+              <h3>The UPP: Surprisingly hard </h3>
+              <p> It is not clear whether there is any polynomial-time constant-factor approximation algorithm for the UPP. Analogous work to that for the little Grothendieck problem gives a $O(\log(n))$ factor approximation for a different formulation of the problem.  </p>
+              <p> We can show though that solving the UPP `exactly' is hard: </p>
+              <div class="theorem-box fragment">
+                  <p><b>Theorem (S. 2026)</b></p>
+                  <p>
+                  For input matrices $A \in \R^{d \times n}$ and $B \in \R^{d \times m}$ and a value $v$, It is NP-hard to determine if there exists $X \in \St^{n,m}$ so that $\|AX-B\|^2 \le v$. This is the case even if $m = n-1$.</p>
+              </div>
+          </section>
+          <section>
+              <h3>The UPP: Surprisingly hard </h3>
+              <p> <b> Step 1: A geometric observation </b>
+              Start with this formulation of the UPP:
+              \[
+              \min_{X \in \St^{n,m}} \tr(QXX^{\intercal}) + \tr(C^{\intercal}X),
+              \]
+              for symmetric matrix $Q \in \R^{n \times n}$ and $C \in \R^{n \times m}$.
+              </p>
+              <p class=fragment> The thing to note is that the first term of this sum doesn't change if we replace $X$ by $X U$, where $U \in O(m)$. If we fix $X$ and then optimize over $U$, we can get an optimization problem that only depends on $XX^{\intercal}$.</p>
+              <p class=fragment> If $m = n-1$, then $XX^{\intercal} = I - yy^{\intercal}$, where $y$ is on the unit sphere.</p>
+          </section>
+          <section>
+              <h3>The UPP: Surprisingly hard </h3>
+              <p>
+              We can arrive at the following equivalent optimization problem:
+              \[
+              \max_{y : \|y\| = 1} y^{\intercal}Qy + \left\|\begin{pmatrix} c_1 &&& \\ &\ddots& \\ &&c_m \\ &0\end{pmatrix}  (I-yy^{\intercal})\right\|_1,
+              \]
+              where $\|\cdot\|_1$ denotes the trace norm, and we have passed to the SVD basis for $C$.
+              </p>
+              <p class=fragment> 
+              Now, a new symmetry becomes clearer: there is an action of $\Z_2^m$ that acts by reversing the signs of the coordinates of $y$. The second term of this objective is invariant to that action!
+              </p>
+          </section>
+          <section>
+              <h3>The UPP: Surprisingly hard </h3>
+              <figure>
+              <canvas id="demo-upp-sphere" class="demo" width="380" height="380"></canvas>
+              <figcaption class=fs-26> A plot of $y^{\intercal}\diag(g)y + \|C(I-yy^{\intercal}\|_1$ with the maximizers circled. </figcaption>
+              </figure>
+              <p>
+                  Note that the set of maximizers are a single orbit of $\Z_2^3$, which forms a hypercube.
+              </p>
+          </section>
+          <section data-auto-animate>
+              <h3>The UPP: Surprisingly hard </h3>
+              <p data-id="upp-lambda-eq">
+              We can choose parameters so that the objective can be expressed as
+              \[
+              \max_{y : \|y\| = 1} y^{\intercal}Qy + \lambda\left(y^{\intercal}\diag(g)y + \left\|\begin{pmatrix} c_1 &&& \\ &\ddots& \\ &&c_m \\ &0\end{pmatrix}  (I-yy^{\intercal})\right\|_1\right),
+              \]
+              </p>
+              <p class=fragment data-id="upp-orbit-text">
+              Imagine that the second term had as maximizers <span class="upp-hl">a single orbit of the $\Z_2^m$ action</span>. <span class=fragment>By making $\lambda$ <span class="upp-hl">very large</span>, any maximizer of the joint expression would have to lie in that orbit.</span> <span class=fragment>Then, we would be maximizing a quadratic function over a hypercube, which is NP-hard.</span>
+              </p>
+          </section>
+          <section data-auto-animate>
+              <h3>The UPP: Surprisingly hard </h3>
+              <p data-id="upp-lambda-eq">
+              We can choose parameters so that the objective can be expressed as
+              \[
+              \max_{y : \|y\| = 1} y^{\intercal}Qy + \lambda\left(y^{\intercal}\diag(g)y + \left\|\begin{pmatrix} c_1 &&& \\ &\ddots& \\ &&c_m \\ &0\end{pmatrix}  (I-yy^{\intercal})\right\|_1\right),
+              \]
+              </p>
+              <p data-id="upp-orbit-text">
+              Imagine that the second term had as maximizers <span class="upp-hl on">a single orbit of the $\Z_2^m$ action</span>. <span>By making $\lambda$ <span class="upp-hl on">very large</span>, any maximizer of the joint expression would have to lie in that orbit.</span> <span>Then, we would be maximizing a quadratic function over a hypercube, which is NP-hard.</span>
+              </p>
+          </section>
+          <section>
+              <h3>The UPP: Surprisingly hard </h3>
+              <div class="theorem-box">
+                  <p><b>Theorem </b></p>
+                  <p>
+                  Let $\Delta^m \subseteq \R^m$ be $\{s \in \R^m : s \ge 0, \sum_{i=1}^m s_i \le 1\}$. For $c \in \R^m$, define the function
+                  \[
+                  T_c(s) = \tr\left(\sqrt{\diag(c)(I - \sqrt{s}\sqrt{s}^{\intercal})\diag(c)}\right).
+                  \]
+                  Here, $\sqrt{s}$ means the entry-wise square root.
+                  As long as $c$ has distinct positive entries, $T_c(s)$ is $\mu$ strongly concave, where $\mu$ is an explicit rational function of $c$.
+              </div>
+              <p class=fragment> In particular, for any $s_0$, the function $T_c(s) - \langle \nabla T_c(s_0), s\rangle$ has a unique maximizer at $s_0$. </p>
+          </section>
+          <section>
+              <h3>The UPP: Surprisingly hard </h3>
+              <p> The point is that if $s = y^2$, then
+              \[
+                \left\|\begin{pmatrix} c_1 &&& \\ &\ddots& \\ &&c_m \\ &0\end{pmatrix}  (I-yy^{\intercal})\right\|_1= T_c(s).
+              \]
+              </p>
+              <p> Thus, the function $\left\|\begin{pmatrix} c_1 &&& \\ &\ddots& \\ &&c_m \\ &0\end{pmatrix}  (I-yy^{\intercal})\right\|_1 - y^{\intercal}\diag(\nabla T_c(s_0))y$ is maximized exactly at the orbit of $\sqrt{s_0}$. </p>
+
+          </section>
+          <section>
+              <h3>The UPP: Surprisingly hard </h3>
+              <p> To complete the proof of the theorem, we just return to the objective
+              \[
+              \max_{y : \|y\| = 1} y^{\intercal}Qy + \lambda\left(y^{\intercal}\diag(g)y + \left\|\begin{pmatrix} c_1 &&& \\ &\ddots& \\ &&c_m \\ &0\end{pmatrix}  (I-yy^{\intercal})\right\|_1\right)
+              \]
+              The strong concavity allows us to show that for some $\lambda$ which is singly exponentially large in $m$, any maximizer of this function must approximately lie on a particular orbit of $\Z_2^m$.
+              </p>
+              <p class=fragment> So solving this particular instance of the UPP is as hard as optimizing a quadratic function over the hypercube.</p>
+          </section>
+          <section>
+              <h3>Final Thoughts on the UPP</h3>
+              <p> The construction showing NP-hardness has very bad conditioning (some entries of the final instance are exponentially large). On the other hand if $A$ has constant condition number, then the SDP relaxation is within a constant factor of the true UPP objective. </p>
+              <p> It isn't clear if we can get a constant factor approximation to the true UPP objective, or if this is hard. </p>
+          </section>
+
+      </section>
+      <section>
+          <section>
+              <h2>Exactness of SDP Relaxations</h2>
+          </section>
+          <section>
+              <h3>Constrained Wahba's Problem </h3>
+              <p> Consider minimizing the following optimization problem:
+              \[
+                  \min_{X \in \SO(n)} \tr(C^{\intercal}X) \quad \text{s.t.} \quad \tr(A^{\intercal}X) \ge b,
+              \]
+              This arises if we want to minimize $\|AX-B\|_F^2$, but also ensure that $\|X - X_0\| \le \epsilon$ for some reference orientation $X_0$.
+              </p>
+              <canvas id="demo-wahba-constrained" class="demo" width="560" height="300"></canvas>
+              <div class="demo-controls"><button id="demo-wahba-constrained-new">New points</button></div>
+              <p class=citation>RSW 2025.</p>
+          </section>
+          <section>
+              <h3>Constrained Wahba's Problem </h3>
+              <p>
+                  This is another small variation on the orthogonal procrustes problem. Is it also hard?
+              </p>
+              <div class="theorem-box fragment">
+                  <p><b>Theorem (RSW 2025) </b></p>
+                  <p>
+                  \[
+                  \begin{aligned}
+                      \min \quad & \tr(C^{\intercal}X) \\
+                      \text{s.t.} \quad &\tr(A^{\intercal}X) \ge b\\
+                      &X \in \SO(n)
+                  \end{aligned} \qquad = \qquad
+                  \begin{aligned}
+                      \min \quad & \tr(C^{\intercal}X) \\
+                      \text{s.t.} \quad &\tr(A^{\intercal}X) \ge b\\
+                      &X \in {\color{blue}{conv(\SO(n))}}
+                  \end{aligned} 
+                  \]
+                  </p>
+              </div>
+              <p class=fragment> This last optimization problem can be solved using e.g. the ellipsoid method. It is known that $conv(\SO(n))$ has a semidefinite programming description, but only one which is exponentially large as a function of $n$. </p>
+          </section>
+          <section>
+              <h3>Exactness of SDP relaxations</h3>
+              <p>
+                  There are several other variations on this basic theme that <b>SDPs are exact with one constraint</b> that are worth mentioning. 
+              </p>
+              <div class="theorem-box">
+                  <p><b>Theorem (Brickman 1961) </b> For $n \ge 3$,</p>
+                  <p>
+                  \[
+                  \begin{aligned}
+                      \min \quad & \tr(x^{\intercal}A_1x) \\
+                      \text{s.t.} \quad &\tr(x^{\intercal}A_2x) \ge b\\
+                      &\|x\| = 1
+                  \end{aligned} \qquad = \qquad
+                  \begin{aligned}
+                      \min \quad & \tr(A_1X) \\
+                      \text{s.t.} \quad &\tr(A_2X) \ge b\\
+                      &X \succeq 0, \tr(X) = 1
+                  \end{aligned} 
+                  \]
+                    
+                  </p>
+              </div>
+              <p> That is, quadratic optimization problems with 2 constraints have tight SDP relaxations.</p>
+          </section>
+          <section>
+              <h3>Exactness of SDP relaxations</h3>
+              <p>
+              This last example can be expressed a little differently.
+              </p>
+              <div class="theorem-box">
+                  <p><b>Theorem (Brickman 1961) </b> For $n \ge 3$,</p>
+                  <p>
+                  \[
+                  \begin{aligned}
+                      \min \quad & \tr(A_1X) \\
+                      \text{s.t.} \quad &\tr(A_2X) \ge b\\
+                      &X \in \Gr^{n,1}
+                  \end{aligned} \qquad = \qquad
+                  \begin{aligned}
+                      \min \quad & \tr(A_1X) \\
+                      \text{s.t.} \quad &\tr(A_2X) \ge b\\
+                      &X \in \conv(\Gr^{n,1})
+                  \end{aligned} 
+                  \]
+                  </p>
+              </div>
+              <p> Recalling that \[\Gr^{n,m} = \{X \in \R^{n \times n}_{sym} : X^2 = X, \tr(X) = m\},\] and that \[\conv(\Gr^{n,m}) = \{X \in \R^{n \times n}_{sym} : 0 \preceq X \preceq I, \tr(X) = m\}.\]</p>
+          </section>
+          <section>
+              <h3>Exactness of SDP relaxations</h3>
+              <p>
+              The same thing is true for any $m$.
+              </p>
+              <div class="theorem-box">
+                  <p><b>Theorem (Au-Yeung and Tsing 1984) </b> For $n \ge 3$,</p>
+                  <p>
+                  \[
+                  \begin{aligned}
+                      \min \quad & \tr(A_1X) \\
+                      \text{s.t.} \quad &\tr(A_2X) \ge b\\
+                      &X \in \Gr^{n,m}
+                  \end{aligned} \qquad = \qquad
+                  \begin{aligned}
+                      \min \quad & \tr(A_1X) \\
+                      \text{s.t.} \quad &\tr(A_2X) \ge b\\
+                      &X \in \conv(\Gr^{n,m})
+                  \end{aligned} 
+                  \]
+                  </p>
+              </div>
+          </section>
+          <section>
+              <h3>Exactness of SDP relaxations</h3>
+              <p>
+                  This also applies the Stiefel manifolds.
+              </p>
+              <div class="theorem-box">
+                  <p><b>Theorem (Li and Tam 2000) </b> For $m < n$, $n \ge 3$,</p>
+                  <p>
+                  \[
+                  \begin{aligned}
+                      \min \quad & \tr(A_1X) \\
+                      \text{s.t.} \quad &\tr(A_2X) \ge b\\
+                      &X \in \St^{n,m}
+                  \end{aligned} \qquad = \qquad
+                  \begin{aligned}
+                      \min \quad & \tr(A_1X) \\
+                      \text{s.t.} \quad &\tr(A_2X) \ge b\\
+                      &X \in \conv(\St^{n,m})
+                  \end{aligned} 
+                  \]
+                  </p>
+              </div>
+          </section>
+          <section>
+              <h3>Exactness of SDP relaxations</h3>
+              <p>
+                  How can we understand all of these different examples? First, let's make a definition
+              </p>
+
+              <div class="theorem-box">
+                  <p><b>Definition</b> A set $S \subseteq \R^n$ is said to exhibit 2-projection convexity if for every linear map $T : \R^n \rightarrow \R^2$, $T(S)$ is convex.</p>
+              </div>
+          </section>
+          <section>
+              <h3>Exactness of SDP relaxations</h3>
+              <div class="theorem-box">
+                  <p><b>Theorem (Au-Yeung and Tsing 1984; Li and Tam 2000)</b> The following sets are 2-projection convex ($n \ge 3$ for $\mathcal{O}_{\lambda}$; $m < n$, $n \ge 3$ for $\Sigma_{\sigma}$):
+                  \[
+                      \mathcal{O}_{\lambda} = \{X^{\intercal}\diag(\lambda)X : X \in O(n)\}
+                  \]
+                  \[
+                      \Sigma_{\sigma} = \{U^{\intercal}\diag(\sigma)V \in \R^{n \times m} : U \in O(n), V \in O(m)\}
+                  \]
+              </div>
+              <p class=fragment> Note that 
+                  \[\Gr^{n,m} = \mathcal{O}_{\underbrace{1,\dots,1}_m,0,\dots,0}\]
+                  \[\St^{n,m} = \Sigma_{\underbrace{1,\dots,1}_m}\]
+              </p>
+          </section>
+
+          <section>
+              <h3>From Continuity to Convexity</h3>
+              <p> Why are all of these <span style="color:blue">2</span> dimensional projections convex? </p>
+              <p> One ingredient: the Von Neumann-Wigner theorem. </p>
+              <div class="theorem-box fragment">
+                  <p><b>Theorem</b></p>
+                  <p>Almost all <span style="color:blue">2</span> dimensional linear subspaces in $\R^{n \times n}_{sym}$ contain no nonzero matrix with a repeated eigenvalue.</p>
+                  <p>Almost all <span style="color:blue">2</span> dimensional linear subspaces in $\R^{n \times m}$ contain no nonzero matrix with a repeated singular value.</p>
+              </div>
+         </section>
+         <section>
+             <h3>From Continuity to Convexity</h3>
+             <div class="flexbox around">
+             <div class="text-col-wide">
+             <p> Another ingredient: the support function.</p>
+             <p> Fix some linear $T : S \rightarrow \R^2$ (where $S$ is any of the sets mentioned above). For each $v$ in the unit circle $S^1$, define the function 
+             \[
+             \phi(v) = \argmax_{x \in S} \langle v, T(x)\rangle,
+             \]
+             if this maximizer is unique (and undefined otherwise).
+             </p>
+             <p class=fragment> The support function traces out the boundary of the convex hull of $T(S)$. </p>
+             </div>
+             <div>
+             <canvas id="demo-support" class="demo" width="380" height="380"></canvas>
+             </div>
+             </div>
+         </section>
+         <section>
+             <h3>From Continuity to Convexity</h3>
+             <p> Let's focus on $\mathcal{O}_{\lambda}$; what is the support function?</p>
+             <p>
+                 \[\argmax_{M \in \mathcal{O}_{\lambda}} \langle v, T(M)\rangle?\]
+             </p>
+             <p class=fragment>
+                Note that 
+             \[
+                 \begin{aligned}
+                     \argmax_{M \in \mathcal{O}_{\lambda}} \langle T^{\intercal}v, M\rangle = 
+                     \argmax_{X \in O(n)} \tr\left((T^{\intercal}v) X^{\intercal}\diag(\lambda)X\right).
+                 \end{aligned}
+             \]
+             We've already seen how to solve this optimization problem: we should look at a diagonalization of $ T^{\intercal}v$.
+             </p>
+             <p class=fragment> This is where the Von Neumann-Wigner theorem comes in: for almost all $T$, every possible value of $ T^{\intercal}v$ has a unique diagonalization with diagonal entries increasing on the diagonal. </p>
+         </section>
+         <section>
+             <h3>From Continuity to Convexity</h3>
+              <div class="theorem-box">
+                  <p><b>Theorem</b></p>
+                  <p>
+                  For almost all linear maps $T : \R^{n \times n}_{sym}\rightarrow \R^2$, and all $\lambda \in \R^n$, the support function $\phi : S^1 \rightarrow \mathcal{O}_{\lambda}$ is well defined and continuous.</p>
+              </div>
+              <p> Note that if the theorem holds for almost all $T$, then the theorem holds for all $T$ by continuity. </p>
+         </section>
+         <section>
+             <h3>From Continuity to Convexity</h3>
+             <p> Let's see the situation abstractly.</p>
+             <img src="images/support_diagram.svg" alt="The circle maps by phi into O_lambda, which maps by T into the plane; the composite T∘phi traces the boundary of the convex set T(O_lambda)." style="width:780px; max-width:100%; display:block; margin:10px auto 0;">
+         </section>
+         <section>
+             <h3>From Continuity to Convexity</h3>
+             <p> The image of the circle on the bottom arrow traces out a curve in $\R^2$. </p>
+              <div class="theorem-box">
+                  <p><b>Theorem</b></p>
+                  <p>
+                  For almost all $T$, for any $x$ in the interior of $\conv(T(\mathcal{O}_{\lambda}))$, the winding number of $T \circ \phi : S^1 \rightarrow \R^2$ around $x$ is 1. 
+                  </p>
+              </div>
+         </section>
+         <section>
+             <h3>From Continuity to Convexity</h3>
+             <p> We finally have the following fact: the fundamental group of $\mathcal{O}_{\lambda}$ has no nontrivial group homomorphism to $\Z$ for $n \ge 3$. </p>
+             <p> This homotopy theoretic fact, together with the winding number fact together give us that the following theorem: </p>
+              <div class="theorem-box">
+                  <p><b>Theorem</b></p>
+                  <p>
+                      Every point in $\conv(T(S))$ is contained inside of $T(S)$.
+                  </p>
+              </div>
+             <canvas id="demo-contract-loop-1" class="demo static" width="420" height="280"></canvas>
+
+         </section>
+         <section>
+             <h3>From Continuity to Convexity</h3>
+             <p> To summarize, we have the following ingredients:
+             </p>
+             <ul>
+                 <li> Von Neumann-Wigner theorem</li>
+                 <li> Continuity of the support function</li>
+                 <li> Fundamental group calculation </li>
+             </ul>
+             <p> Together these ingredients give us convexity!</p>
+             <p> The same things hold in the singular value case.</p>
+             <canvas id="demo-contract-loop-2" class="demo static" width="420" height="280"></canvas>
+
+         </section>
+          <section>
+              <h3>Generalizations</h3>
+              <p> Can we generalize this fact to higher dimensional projections?</p>
+              <p> Of the three ingredients above, the main one that fails is the Von Neumann-Wigner theorem. But it motivates a definition: </p>
+              <div class="theorem-box">
+                  <p><b>Definition</b></p>
+                  <p>
+                      A map $T : \R^k \rightarrow \R^{n \times n}_{sym}$ is <b>noncrossing</b> if every nonzero matrix in the image of $T$ has no repeated eigenvalue.
+                  </p>
+              </div>
+          </section>
+          <section>
+              <h3>Noncrossing Maps</h3>
+              <p class=fs-26> Noncrossing maps have a lot of very interesting properties. The set of noncrossing maps of full rank is open. They can also only exist in certain dimensions. </p>
+              <div class="theorem-box">
+                  <p><b>Theorem (Friedland, Robbin and Sylvester 1984)</b></p>
+                  <p>
+                  There is an injective noncrossing map $T : \R^k \rightarrow \R^{n \times n}_{sym}$ if and only if $k \le \sigma(n)$, where
+                  \[
+                      \sigma(n) = \begin{cases} 2 & n \not\equiv 0, \pm 1 \pmod 8, \\ \rho(4b) & n = 8b \text{ or } n = 8b \pm 1, \end{cases}
+                  \]
+                  and $\rho$ is the Radon&ndash;Hurwitz number: $\rho\left((2a+1)\,2^{c+4d}\right) = 2^c + 8d$ for $0 \le c \le 3$.
+                  </p>
+              </div>
+              <p class=fragment> So $k = 3$ is possible only when $n \equiv 0, \pm 1 \pmod 8$; for example $\sigma(8) = 4$, $\sigma(16) = 8$, $\sigma(24) = 4$. </p>
+          </section>
+          <section>
+              <h3>Generalizations</h3>
+              <p> We can also try to generalize the support function part of the argument. </p>
+              <p> A <b> Lagrangian dual section</b> for a map $f : M \rightarrow \R^k$ (for $M$ a topological space) is a map $\phi : \R^k \setminus \{0\} \rightarrow $M$ which is <b>continuous</b> and which satisfies
+              \[
+                \phi(v) \in \argmax_{x \in M} \langle v, f(x)\rangle.
+              \]
+              </p>
+              <div class="theorem-box">
+                  <p><b>Theorem</b></p>
+                  <p>
+                  If a function $f : M \rightarrow \R^k$ has a Lagrangian dual section, then the image $f(M)$ is <b>boundary convex</b> in the sense that every point on $\partial \conv(f(M))$ is in $f(M)$.
+                  </p>
+              </div>
+          </section>
+          <section>
+              <h3>Generalizations</h3>
+              <p> There is a stronger version of Von Neumann-Wigner that applies to <b>Hermitian matrices</b> </p>
+              <div class="theorem-box">
+                  <p><b>Theorem</b></p>
+                  <p>Almost all <span style="color:blue">3</span> dimensional linear subspaces in $\C^{n \times n}_{herm}$ contain no nonzero matrix with a repeated eigenvalue.</p>
+              </div>
+              <p class=fragment> This implies (with some technical work) that if we take the unit sphere $S^{2n-1}$ in $\C^n$ and let $A_1, A_2, A_3$ be hermitian matrices, then
+              \[
+              \{(x^{\dagger}A_1x, x^{\dagger}A_2x, x^{\dagger}A_3x) : x \in S^{2n-1}\}
+              \]
+              is boundary convex.
+              </p>
+          </section>
+          <section>
+              <h3>Generalizations</h3>
+              <p> How can we get from $f(M)$ being boundary convex to $f(M)$ being convex? We can do it using some homotopy theoretic input. </p>
+              <div class="theorem-box">
+                  <p><b>Theorem</b></p>
+                  <p>
+                  If a function $f : M \rightarrow \R^k$ has a Lagrangian dual section, and $\pi_{k-1}(M)$ is finite, then $f(M)$ is convex.
+                  </p>
+              </div>
+              
+          </section>
+          <section>
+              <h3>Generalizations</h3>
+              <p class=fs-26> <b>Example.</b> Identify $\R^4$ with the quaternions $\mathbb{H}$, so that $S^3$ is the group of unit quaternions, and define
+              \[
+                  f : S^3 \rightarrow \mathrm{Im}\,\mathbb{H} \cong \R^3, \qquad f(q) = q\, i\, \bar q.
+              \]
+              Each coordinate of $f$ is a quadratic form in $q$. Conjugation by unit quaternions acts on $\mathrm{Im}\,\mathbb{H}$ by rotations, transitively on the unit sphere, so $f(S^3) = S^2$: boundary convex, but <b>not convex</b>.
+              </p>
+              <p class=fragment> This map (or more accurately its homotopy class) has a name: it is the <b>Hopf fibration</b>, and its existence shows that $\pi_3(S^2) = \mathbb{Z}$.</p>
+              <p class=fragment>For all larger $k$, $\pi_k(S^2)$ is finite, so the image of the complex unit sphere under 3 hermitian quadratic forms is convex. </p>
+          </section>
+          <section>
+              <h3>Conclusions and Questions</h3>
+              <p> There are other examples of maps with Lagrangian dual sections, (including some instances related to the UPP), which have implications for the tightness of corresponding convex relaxations of these problems. </p>
+              <p class=fragment> The 2-dimensional projections come up in applications pretty often, but are there applications for higher dimensional examples? </p>
+              <p class=fragment> What if a map is close to one that has a Lagrangian dual section (e.g. what if $T$ is close to a noncrossing map)? Can we say something about the quality of the corresponding convex relaxation? </p>
+          </section>
+
+      </section>
+    </div>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/6.0.1/reveal.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/6.0.1/plugin/math.min.js"></script>
+  <script src="scripts/init.js"></script>
+  <script src="scripts/demos.js"></script>
+</body>
+</html>

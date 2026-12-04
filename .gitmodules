@@ -7,6 +7,3 @@
 [submodule "co250-lectures"]
 	path = co250-lectures
 	url = git@github.com:ootks/co250-lectures.git
-[submodule "optimization_rotation"]
-	path = optimization_rotation
-	url = /Users/kshu/research/optimization_rotation

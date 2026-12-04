@@ -1,0 +1,47 @@
+/* Styling for the interactive figures drawn by scripts/demos.js. */
+.reveal canvas.demo {
+    display: block;
+    margin: 8px auto 0;
+    max-width: 100%;
+    background: #fdf6e3;
+    border: 1px solid #93a1a1;
+    border-radius: 10px;
+    touch-action: none;
+    cursor: grab;
+}
+.reveal canvas.demo.static { cursor: default; }
+.reveal canvas.demo.click  { cursor: pointer; }
+
+.reveal .demo-controls { text-align: center; margin: 6px 0 0; }
+.reveal .demo-controls button {
+    font: 18px "Lato", "Helvetica Neue", Arial, sans-serif;
+    color: #586e75;
+    background: #eee8d5;
+    border: 1px solid #93a1a1;
+    border-radius: 6px;
+    padding: 3px 12px;
+    margin: 0 5px;
+    cursor: pointer;
+}
+.reveal .demo-controls button:hover { background: #e4dcc4; }
+
+.reveal p.demo-hint { font-size: 18px; color: #657b83; text-align: center; margin: 4px 0; }
+
+/* Row of thumbnail figures (applications slide) */
+.reveal .app-grid { display: flex; justify-content: center; gap: 14px; margin: 10px 0; }
+.reveal .app-grid figure { margin: 0; text-align: center; }
+.reveal .app-grid canvas.demo { margin: 0 auto; }
+.reveal .app-grid figcaption { font-size: 18px; color: #586e75; margin-top: 4px; }
+
+/* Collaborators slide */
+.reveal .collab p { font-size: 26px; margin: 18px 0; }
+
+/* Captions under the halves of a split demo canvas (one span per half) */
+.reveal .demo-captions { display: flex; width: 860px; max-width: 100%; margin: 4px auto 0; }
+.reveal .demo-captions span { flex: 1; text-align: center; font-size: 20px; color: #657b83; }
+
+/* Auto-animated highlight (UPP hardness slides): the same phrase is plain on one slide and
+   bold blue on the next; the colour fades in when the second slide appears. */
+.reveal .upp-hl.on { color: blue; font-weight: bold; }
+.reveal section.present .upp-hl.on { animation: upp-hl-in 0.8s ease; }
+@keyframes upp-hl-in { from { color: #657b83; } to { color: blue; } }

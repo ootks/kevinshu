@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" width="360" height="270" role="img" aria-label="Placeholder figure">
+  <rect x="1" y="1" width="358" height="268" rx="12" fill="#eee8d5" stroke="#93a1a1" stroke-width="2"/>
+  <path d="M1 1 L359 269 M359 1 L1 269" stroke="#93a1a1" stroke-width="1" opacity="0.5"/>
+  <text x="180" y="142" text-anchor="middle" font-family="Lato, sans-serif" font-size="22" fill="#586e75">Figure</text>
+</svg>

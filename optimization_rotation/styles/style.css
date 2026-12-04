@@ -1,0 +1,172 @@
+p, li, td {
+  font-size: 30px;
+  text-align:left;
+}
+
+/* Pseudocode block for displaying algorithms. */
+.pseudocode {
+    display: inline-block;
+    text-align: left;
+    font-family: "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+    font-size: 0.62em;
+    line-height: 1.5;
+    background: rgba(238, 232, 213, 0.5);
+    border: 1px solid #93a1a1;
+    border-left: 4px solid #268bd2;
+    border-radius: 8px;
+    padding: 14px 22px;
+    margin: 0 auto;
+}
+.pseudocode .ln { display: block; white-space: pre; }
+.pseudocode .kw { color: #859900; font-weight: 700; }
+.pseudocode .cm { color: #93a1a1; font-style: italic; }
+.pseudocode .ind { padding-left: 2.2em; }
+.pseudocode .ind2 { padding-left: 4.4em; }
+
+.flexbox {
+    display: flex;
+}
+
+/* Top-level children of a flexbox, other than the first, get a left margin. */
+.flexbox > :not(:first-child) {
+    margin-left: 30px;
+}
+
+/* Widen a single slide beyond the default 960px logical width, keeping it
+   centered. Attach to a <section>. */
+.reveal .slides section.fullscreen {
+    width: 1100px;
+    margin-left: -80px;
+}
+
+.redText {
+    color: #FF6961;
+}
+
+.blueText {
+    color: #CEE5ED;
+}
+
+.greenText {
+    color: #e8f4ea;
+}
+
+.darkGreenText {
+    color: #07a221;
+}
+
+.darkBlueText {
+    color: #1f6fd6;
+}
+
+.reveal table td {
+  font-size: 30px;
+}
+
+.leftHeader {
+  text-align:left;
+  margin:0px;
+}
+
+.boxed {
+    border: 2px solid black;
+    padding: 10px;
+}
+
+.blue {
+    background: #CEE5ED;
+}
+
+.centered {
+  text-align:center;
+}
+
+.desirata {
+   list-style-type: none;
+   margin-left: 0;
+   padding-left: 1em;
+   text-indent: -1em;
+}
+
+.reveal table th, .reveal table td {
+    border-bottom: none;
+}
+
+:root {
+    --pastel-blue:#4C9DFA;
+    --pastel-green:#48C676;
+    --pastel-red:#FF645C;
+}
+
+.caption {
+    margin-top:50px;
+    font-size:20px;
+}
+
+.citation {
+    font-size:17px;
+    text-align:left;
+    margin-left:-70px;
+}
+
+.simple_table p {
+    text-align:center;
+    padding:0px;
+}
+
+.simple_table td {
+    padding:0px;
+}
+
+/* Tight paragraphs (minimal vertical margin) */
+.tight { margin: 2px 0; }
+
+/* Flexbox holding two elements pushed to opposite ends */
+.reveal .justified-pair {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+.reveal .justified-pair > * {
+    margin: 0;
+}
+
+/* ---- Utility classes (factored out of per-slide inline styles) ---- */
+
+/* Flexbox alignment modifiers, composed with .flexbox */
+.flexbox.around      { align-items: center;     justify-content: space-around; }
+.flexbox.around-top  { align-items: flex-start;  justify-content: space-around; }
+.flexbox.center-h    { justify-content: center; }
+
+/* Boxed theorem / definition callout (solarized parchment panel) */
+.theorem-box {
+    border: 2px solid #93a1a1;
+    border-radius: 14px;
+    padding-left: 14px;
+    padding-right: 14px;
+    background: rgba(238, 232, 213, 0.45);
+    display: inline-block;
+}
+
+/* A column of running text set beside a figure */
+.text-col      { max-width: 430px; }
+.text-col-wide { max-width: 500px; }
+
+/* Figures: vector images shown at a fixed width, never capped by the default
+   max-width:100% that reveal.js applies to images. */
+.reveal .fig    { max-width: none; height: auto; width: 360px; }
+.reveal .fig-sm { max-width: none; height: auto; width: 330px; }
+.reveal .fig-md { max-width: none; height: auto; width: 340px; }
+
+/* Figure drawn on an opaque parchment background (e.g. when stacked in an
+   r-stack so the underlying figure does not show through). */
+.fig-bg { background: #fdf6e3; }
+
+/* Font-size helpers for slide body text */
+.fs-26 { font-size: 26px; }
+.fs-24 { font-size: 24px; }
+.fs-22 { font-size: 22px; }
+
+/* Left-aligned list (overrides the centered default used in some theorem boxes) */
+.list-left { text-align: left; }
